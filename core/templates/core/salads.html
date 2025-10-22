@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+    <title>Meals Manu</title>
+</head>
+<body>
+    <header class="menu-header" >
+        <div>
+            <div>
+            <h1>Bella Vista</h1>
+            <p>Fine Dining Experience</p>
+        </div>
+        <div class="a-linklar">
+            <a href="{% url 'all_meals' %}">All Dishes</a>
+            <a href="{% url 'salads' %}">Salads</a>
+            <a href="{% url 'main_dishes' %}">Main Dishes</a>
+            <a href="{% url 'deserts' %}">Desserts</a>
+            <a href="{% url 'drinks' %}">Drinks</a>
+        </div>
+        </div>
+    </header>               
+    <main>
+
+        {% for salad in salads %}
+        <div class="meal-card">
+            <img class="image" src="{{ salad.picture.url }}" alt="{{ salad.name }}">
+            <div class="name-price">
+                <h2>{{ salad.name }}</h2>
+                <p>Price: ${{ salad.price }}</p>
+            </div>
+            <p>{{ salad.definision }}</p>
+        </div>
+        {% endfor %}
+            
+    </main>
+    <footer class="site-footer">
+        <p>Open Daily · 11:00 AM - 10:00 PM</p>
+        <p>All prices in USD · Menu items subject to availability</p>
+    </footer>
+</body>
+</html>
